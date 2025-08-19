@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Cruce de los Andes – Archivo Histórico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Libre Baskerville', 'Times New Roman', serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #f4f1e8 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f4f1e8 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #f4f1e8 75%), 
+                        linear-gradient(-45deg, transparent 75%, #f4f1e8 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            background-color: #f5f5dc;
+            color: #3b2a1e;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="roughpaper" x="0%" y="0%" width="100%" height="100%"><feTurbulence baseFrequency="0.04" numOctaves="5" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncA type="discrete" tableValues="0.88 0.90 0.92 0.94 0.96 0.98 1.00"/></feComponentTransfer></filter></defs><rect width="100%" height="100%" filter="url(%23roughpaper)" fill-opacity="0.4"/></svg>') repeat;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://i.postimg.cc/DwnVkZpY/a34b3d58-9859-484f-8f00-29e8865ec307.png ') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            border-bottom: 5px solid #8b4513;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 98px,
+                rgba(139, 69, 19, 0.1) 100px
+            );
+        }
+
+        .header-content {
+            z-index: 2;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            font-weight: 700;
+            letter-spacing: 2px;
+            border: 3px solid rgba(255,255,255,0.8);
+            padding: 20px;
+            background: rgba(139, 69, 19, 0.7);
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            margin-top: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            font-style: italic;
+            padding: 10px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 60px 0;
+            margin: 40px 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(245, 245, 220, 0.8));
+            border: 2px solid #d1c6b8;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
+            position: relative;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #8b4513;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #8b4513, #d2691e);
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #faf7f0, #f0e68c);
+            border: 2px solid #d1c6b8;
+            border-radius: 15px;
+            padding: 25px;
+            width: calc(30% - 20px);
+            min-width: 280px;
+            box-shadow: 
+                0 4px 15px rgba(139, 69, 19, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, #8b4513, #d2691e, #cd853f);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 15px 35px rgba(139, 69, 19, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .card h3 {
+            color: #8b4513;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 2px solid #d2691e;
+            padding-bottom: 10px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 3px solid #d1c6b8;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card p {
+            font-size: 0.95em;
+            text-align: justify;
+            color: #3b2a1e;
+            line-height: 1.7;
+        }
+
+        .testimonials-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .testimonial {
+            background: linear-gradient(135deg, #f9f6f0, #f4f1e8);
+            border: 2px solid #d1c6b8;
+            border-left: 6px solid #8b4513;
+            border-radius: 10px;
+            padding: 30px;
+            font-style: italic;
+            font-size: 1.2em;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4em;
+            color: #8b4513;
+            opacity: 0.3;
+        }
+
+        .testimonial:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.2);
+        }
+
+        .newspaper-section {
+            background: linear-gradient(145deg, #fefefe, #f8f8f0);
+            border: 3px solid #8b4513;
+            position: relative;
+        }
+
+        .newspaper-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: repeating-linear-gradient(
+                90deg,
+                #8b4513,
+                #8b4513 2px,
+                #d2691e 2px,
+                #d2691e 4px
+            );
+        }
+
+        .newspaper-section h2 {
+            margin-top: 60px;
+            font-family: 'Times New Roman', serif;
+            font-size: 3em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .newspaper-section img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border: 5px solid #8b4513;
+            border-radius: 5px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .newspaper-section p {
+            font-size: 1.1em;
+            text-align: justify;
+            line-height: 1.8;
+            margin: 20px 0;
+            text-indent: 2em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #3b2a1e, #2c1810);
+            color: #f5f5dc;
+            border-top: 5px solid #8b4513;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(45deg, #d2691e, #cd853f, #8b4513);
+        }
+
+        .inspirational {
+            font-style: italic;
+            margin-top: 15px;
+            font-size: 1.2em;
+            color: #d2691e;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            header {
+                height: 350px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+                padding: 15px;
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 1.3em;
+            }
+
+            section {
+                padding: 40px 20px;
+                margin: 20px 0;
+            }
+
+            section h2 {
+                font-size: 2em;
+            }
+
+            .card {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .card img {
+                height: 180px;
+            }
+
+            .testimonial {
+                padding: 20px;
+                font-size: 1.1em;
+            }
+
+            .newspaper-section h2 {
+                font-size: 2.2em;
+                letter-spacing: 1px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2em;
+                padding: 10px;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            section h2 {
+                font-size: 1.8em;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .card h3 {
+                font-size: 1.4em;
+            }
+
+            .card img {
+                height: 150px;
+            }
+        }
+
+        /* Animaciones suaves */
+        * {
+            transition: all 0.3s ease;
+        }
+
+        /* Scroll suave entre secciones */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://i.postimg.cc/gjghzrqq/78af6c51-842d-4521-8521-cd32efac84bf.png " alt="Majestuosa pintura histórica del Cruce de los Andes de 1817, mostrando al General San Martín liderando tropas a caballo atravesando montañas nevadas bajo un cielo dramático, estilo épico del siglo XIX con colores sepia y dorados" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;" />
+    <div class="header-content">
+        <h1>El Cruce de los Andes – Archivo Histórico</h1>
+        <div class="subtitle">Un recorrido por las voces y protagonistas del cruce de 1817</div>
+    </div>
+</header>
+
+<div class="container">
+    <section id="mujeres">
+        <h2>Las mujeres que hicieron historia</h2>
+        <div class="cards-container">
+            <div class="card">
+                <h3>Remedios de Escalada</h3>
+                <img src="https://i.postimg.cc/xdVXSKVV/3799cf2b-8c41-43ae-8991-4a11ef87a3c1.png " alt="Retrato elegante de Remedios de Escalada, patriota argentina del siglo XIX, vestida con traje de época color azul oscuro con encajes blancos, cabello recogido con elegancia, expresión serena y determinada, fondo neutro estilo retrato histórico" />
+                <p>María de los Remedios Carmen de Escalada, más conocida como Remedios de Escalada (Buenos Aires, 20 de noviembre de 1797 - Buenos Aires, 3 de agosto de 1823), fue una patriota argentina, la esposa del Libertador General José de San Martín y madre de su hija Mercedes Tomasa San Martín y Escalada. Es considerada como una de las patricias argentinas más destacadas de su época y en la historia de su país. Una de las mujeres más valientes que apoyó a San Martín en su lucha por la independencia.</p>
+            </div>
+            <div class="card">
+                <h3>Juana Azurduy</h3>
+                <img src="https://i.postimg.cc/DmVTbPg2/25d04054-379d-4e2d-9007-7d856ad4f864.png " alt="Retrato heroico de Juana Azurduy, guerrera boliviana del siglo XIX, vestida con uniforme militar de época, sombrero de ala ancha, expresión valiente y decidida, sosteniendo una espada, fondo de montañas andinas, estilo pintura histórica" />
+                <p>Juana Azurduy (Toroca, 12 de julio de 1780-Sucre, 25 de mayo de 1862) fue una patriota de Charcas (actual Bolivia) que luchó en las guerras de independencia hispanoamericanas por la emancipación del Virreinato del Río de la Plata contra la Monarquía española y asumió la comandancia de las guerras que conformaron la denominada Republiqueta de La Laguna, por lo que su memoria es honrada en Argentina y en Bolivia. Heroína de la independencia, luchó con gran valentía en las batallas.</p>
+            </div>
+            <div class="card">
+                <h3>Otras Mujeres</h3>
+                <img src="https://i.postimg.cc/VkZcqw4G/a5112ef5-a107-4408-aec5-35d7329f459d.png " alt="Ilustración histórica mostrando varias mujeres patriotas del siglo XIX trabajando juntas, cosiendo banderas y uniformes militares, cuidando heridos, algunas con niños, ambiente de época con tonos sepia, representando su contribución a la independencia" />
+                <p>Muchas mujeres contribuyeron al cruce, apoyando a los soldados y cuidando a los heridos. Tuvieron el rol de levantar la cosecha, bordar la bandera de los Andes y confeccionar uniformes de guerra. De ir al frente de batalla hasta criar hijos solas en un período donde no había ni luz. Ellas participaron de la política de forma activa y entregaron su vida al sacrificio por la libertad al igual que los hombres. Entre las dos ya mencionadas hay muchas más como: Martina Chapanay, Pascuala Meneses y Josefa Tenorio.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios">
+        <h2>Voces del Cruce</h2>
+        <div class="testimonials-container">
+            <div class="testimonial">
+                "El frío era intenso, pero la determinación de nuestros hombres nos mantenía en marcha."
+            </div>
+            <div class="testimonial">
+                "Las mujeres que nos acompañaban eran un pilar fundamental en nuestra travesía."
+            </div>
+        </div>
+    </section>
+
+    <section id="nota-periodistica" class="newspaper-section">
+        <h2>El Ejército Libertador cruza los Andes</h2>
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7170bac4-1c45-4527-8652-226ea6c223d5.png" alt="Portada de periódico histórico del siglo XIX con titular en tipografía antigua sobre el Cruce de los Andes, ilustraciones de soldados marchando por montañas nevadas, diseño vintage con bordes ornamentados y columnas de texto estilo periodístico de época" />
+        <p>En el año 1817, el Ejército Libertador, bajo el mando del General San Martín, logró cruzar los Andes, enfrentando adversidades y demostrando un valor sin igual. Este hito marcó un antes y un después en la lucha por la independencia de América del Sur. Fue una fuerza militar liderada por el general José de San Martín, creada en 1814-1817, para liberar a Chile y Perú del dominio español. Este ejército, formado principalmente en Mendoza, llevó a cabo una hazaña militar sin precedentes al cruzar la cordillera de los Andes, con el objetivo de liberar a Chile y luego avanzar sobre Perú.</p>
+    </section>
+</div>
+
+<footer>
+    <p><strong>Katerin – Historia Argentina</strong></p>
+    <p class="inspirational">"Seamos libres, que lo demás no importa." - San Martín</p>
+</footer>
+
+</body>
+</html>
+
+
